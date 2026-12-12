@@ -40,6 +40,11 @@
 # diagram_colored_fg_tint = { dark = 100, light = 80 }
 
 # code = { dark = "inherit", light = "inherit" }
+# Component backgrounds: omit to keep the site header tint.
+# code_bg = { dark = "dark-0", light = "light-0" }
+# code_header_bg = { dark = "dark-1", light = "light-1" }
+# tab_header_bg = { dark = "dark-2", light = "light-2" }
+# table_header_bg = { dark = "dark-2", light = "light-2" }
 
 # [theme.icon]
 # logo = "lucide/book-open"

@@ -32,7 +32,15 @@ Default text/code/diagram fonts are JetBrains Mono. `theme.font = false` disable
 font loading; custom families may be downloaded by privacy at build time.
 Use a project logo/favicon under docs assets and explicit icon paths when needed.
 
-Add a small stylesheet under docs/assets/ and reference it with
+For theme/config generation and design matching, first map the requested design
+to supported configuration: palettes, component colors, tints, fonts, icons,
+surface mode, borders and other verified options. Implement all feasible settings
+in `deltadocs.toml`. Explain any remaining gaps and ask whether to create custom
+CSS for them before creating or modifying stylesheets, unless the user already
+explicitly requested custom CSS. If they decline, keep the closest result possible
+through configuration and explain its limits.
+
+After custom CSS is authorized, add a small stylesheet under docs/assets/ and reference it with
 `[project].extra_css = ["assets/custom.css"]`. Reuse `--color-*`,
 `--md-primary-fg-color`, `--md-accent-fg-color`, `--md-default-bg-color` and
 `--md-default-fg-color` after inspecting shipped styles. Variables follow palette
@@ -70,3 +78,31 @@ Scripts in extra_javascript must handle instant navigation as well as initial
 load. Preserve search/nav/toggle behavior and keyboard semantics. Validate
 representative components using [accessibility](accessibility.md), compare mobile
 and desktop layouts, and inspect both modes before calling a theme complete.
+
+## Initialize custom scripts across navigation
+
+Register scripts through `project.extra_javascript`. With the shipped runtime,
+`document$.subscribe(...)` runs for the current page and subsequent instant
+navigation updates. `DOMContentLoaded` alone does not cover page replacement.
+Initialize each element once, for example:
+
+```javascript
+(() => {
+  const initialized = new WeakSet();
+  document$.subscribe(() => {
+    document.querySelectorAll("[data-example-widget]").forEach(element => {
+      if (initialized.has(element)) return;
+      initialized.add(element);
+      // Initialize this element's widget here.
+    });
+  });
+})();
+```
+
+Use the subscription when the theme runtime is available; verify loading order
+for custom module/defer configurations. Register global handlers once. Where a
+widget owns global listeners, timers, observers or external resources, dispose
+those resources when its page is replaced before initializing the next page.
+A WeakSet prevents duplicate element initialization but does not dispose resources.
+Test initial load, internal navigation away and back, and repeated navigation;
+check that widgets work and handlers or generated controls do not accumulate.

@@ -22,6 +22,24 @@ Navigation is optional and automatic when omitted. Explicit navigation:
 items = [{ Home = "index.md" }, { Guides = [{ Install = "guides/install.md" }] }]
 ```
 
+For new or regenerated navigation, use left-sidebar section headings and page
+icons by default. Add `"sections"` to `[nav].features` and use titled groups in
+`nav.items`. Set meaningful page icons in Markdown front matter, for example:
+
+```yaml
+---
+icon: lucide/book-open
+---
+```
+
+Use verified icon names from the configured icon set. Enable page edit buttons
+with `"content.action.edit"` in `[theme].features`. Configure `[repo].url` and,
+where needed, `edit_uri` or `edit_uri_template` against the actual repository,
+branch and documentation path; verify the generated edit destination. If that
+information is unavailable, ask for it instead of inventing an edit URL.
+Preserve other feature flags when updating these lists: explicit lists replace
+defaults. Respect explicit requests to omit icons, headings or edit actions.
+
 Paths are relative to docs_dir. `nav.exclude` controls navigation visibility,
 not confidentiality. `project.exclude_docs` and `draft_docs` control output;
 verify production exclusion before publishing sensitive material. Prefer keeping

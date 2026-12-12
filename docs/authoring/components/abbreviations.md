@@ -4,10 +4,6 @@ icon: lucide/whole-word
 
 # Abbreviations
 
----
-hide:
-    - toc
----
 Define an abbreviation with `*[NAME]: Definition` to show its meaning on hover.
 
 === "Preview"

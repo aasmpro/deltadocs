@@ -6,6 +6,21 @@ icon: lucide/panels-top-left
 
 Use `=== "Label"` to group code blocks or other content into tabs. Indent each tab’s content beneath its label.
 
+## Label background
+
+Set the tab label strip background in `deltadocs.toml`:
+
+```toml
+[theme.palette]
+tab_header_bg = { dark = "dark-2", light = "light-2" }
+```
+
+Use a palette color name or hex color, shared across modes or supplied as both
+`dark` and `light`. Omit `tab_header_bg` to keep the site header tint. This
+setting applies to nested tab groups too. Code inside tabs uses its own
+[`code_bg` and `code_header_bg`](code-blocks.md#colors-and-borders) settings.
+See [component backgrounds](../../themes/colors.md#component-backgrounds).
+
 ## Borders and content layout
 
 Tabs use [`theme.style.border`](../../themes/customization.md#set-site-borders).

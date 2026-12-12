@@ -883,6 +883,22 @@ toggle = { icon = "lucide/sun", name = "Switch to light mode" }
 </tbody>
 </table>
 
+Set component backgrounds independently under `[theme.palette]`. Each setting
+accepts a DeltaDocs color name or hex color, shared across modes or supplied as
+`{ dark = "…", light = "…" }`. Omit a setting to keep the site header tint.
+Code header backgrounds cover filename labels and line-number gutters.
+
+```toml
+[theme.palette]
+code_bg = { dark = "dark-0", light = "light-0" }
+code_header_bg = { dark = "dark-1", light = "light-1" }
+tab_header_bg = { dark = "dark-2", light = "light-2" }
+table_header_bg = { dark = "dark-2", light = "light-2" }
+```
+
+These background settings are independent of `code`, which selects syntax colors.
+
+
 Palette color names are red, green, yellow, blue, purple, aqua, orange, and gray,
 with optional dark- or light- prefixes; dark-0 through dark-6; light-0 through
 light-6; black and white. General palette colors

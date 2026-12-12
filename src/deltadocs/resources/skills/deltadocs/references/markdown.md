@@ -99,3 +99,116 @@ navigation handling. A tags index also needs explicit configuration; the
 striphtml default removes ordinary comment markers. Do not add a renderer or
 extension just to decorate a page. Verify optional syntax and assets in the
 installed version and run a strict build plus a rendered preview.
+
+## Additional authoring tools
+
+Standard Markdown also supports ordered/unordered lists, blockquotes, emphasis,
+horizontal rules and reference links. Default `toc` adds heading permalinks;
+`meta` handles page metadata. Use `icon: lucide/book-open` in page front matter
+for a navigation icon. Verify other metadata fields against the installed engine.
+
+CriticMarkup (`pymdownx.critic`) supports `{--deleted--}`, `{++added++}`,
+`{~~old~>new~~}`, `{==highlighted==}` and `{>>comment<<}`. Its preprocessing can
+affect fenced examples; when showing literal markers, inspect rendered output
+and use escaped HTML/entities if needed. `pymdownx.smartsymbols` and
+`pymdownx.betterem` are enabled too. `pymdownx.striphtml` strips ordinary comments
+but keeps JavaScript event attributes by default; raw HTML needs careful review.
+
+Code fences accept `title="example.py"` for filename labels. `hl_lines="2-5"`
+highlights ranges; `.select` enables line selection alongside the copy control.
+Readers activate selection, click a first line, Shift-click the last, then copy
+the address-bar URL. Give blocks stable IDs. `.annotate` connects `# (1)` markers
+to the numbered explanations beneath the block. Test controls after instant
+navigation as well as a fresh page load.
+
+Content tabs can contain nested tabs, code, prose and tables with correct
+indentation. Use `:---`, `:---:` and `---:` table separator cells for left, center
+and right alignment. Sorting toggles direction when a header is activated again;
+Tab to its button and press Enter or Space. Use list nesting to express hierarchy,
+not deeply nested tabs for sequential instructions.
+
+A minimal responsive linked-card group:
+
+```markdown
+<div class="grid cards" markdown>
+
+- **[Install](install.md)**
+
+    Set up the project.
+
+- **[Reference](reference.md)**
+
+    Look up supported settings.
+
+</div>
+```
+
+Image attributes support dimensions and lazy loading, for example
+`![Diagram](assets/diagram.png){ width="640" loading="lazy" }`. Wrap images in
+`<figure markdown>` with `<figcaption>` for captions. Link buttons use
+`[Get started](install.md){ .md-button .md-button--primary }`.
+
+## Icon sets and local icons
+
+All eight sets work in content: `lucide`, `material`, `fontawesome`, `octicons`,
+`tabler`, `hugeicons`, `phosphor`, `remix`. Shortcodes always include the set:
+`:lucide-heart:`, `:fontawesome-brands-github:`, `:tabler-star:`. Add
+`{ .color-dark-blue }` for a palette color. `theme.icon_set` changes interface
+roles, not explicit content shortcodes, logo images or footer/social icons.
+Individual `theme.icon` paths and per-type `theme.admonitions` icons override it.
+
+Common interface SVGs are available offline in all sets. Additional Tabler,
+HugeIcons, Phosphor and Remix SVGs download on demand from Iconify, including
+explicit configuration paths, and cache beside the config under
+`.cache/deltadocs/icon-theme/.icons/`. Preserve the cache for CI/offline builds.
+Generated SVGs are inline; readers do not contact Iconify. A shortcode shown only
+inside code does not download the icon. Missing icons fail the build; verify the
+upstream name and local cache instead of assuming names match across sets.
+
+Template overrides can provide `.icons/<set>/<name>.svg`. To register local
+content SVGs, retain the DeltaDocs index/generator and add custom directories:
+
+```toml
+[markdown_extensions]
+"pymdownx.emoji" = { emoji_index = "deltadocs.icons.twemoji", emoji_generator = "zensical.extensions.emoji.to_svg", options = { custom_icons = ["overrides/.icons"] } }
+```
+
+`overrides/.icons/acme/rocket.svg` becomes `:acme-rocket:`. Registered local
+content icons take precedence over packaged and remote icons.
+
+## Footer authoring
+
+`footer.note` is an ordered list of `{ text, icon?, url? }` items. Text is escaped;
+use the URL field for links. Blank text items are skipped and dividers separate
+visible items. `note = []` hides the row. `footer.social` holds `{ icon, url }`
+items; `repo.position = "footer"` moves the repository link out of the header and
+hamburger menu. Native copyright HTML and generator visibility use
+`footer.copyright` and `footer.generator`. Keep explicit icons intentional.
+
+## Page metadata and titles
+
+Keep front matter minimal and place it before the page body:
+
+```yaml
+---
+title: Install the client
+description: Install and verify the client in your project.
+icon: lucide/book-open
+---
+```
+
+Follow it with an explicit `# Install the client` heading. In the pinned engine,
+front matter `title` controls the browser title (with the site name appended),
+while an explicit H1 controls the visible content heading. An explicit navigation
+label remains independent. If the H1 is absent, the content template inserts a
+heading from the resolved page title. Prefer aligned titles unless a shorter
+navigation label helps readers. `description` supplies the page's description
+meta tag; do not promise search ranking or social metadata from this alone.
+
+For page-specific layout, `hide: [navigation, toc]` hides the primary sidebar and
+separate table of contents. `hide: [footer]` hides previous/next navigation when
+enabled, not the footer's note/social row. These settings do not exclude the page
+from production, search or navigation entries. Use project draft/exclusion
+patterns for publication boundaries; see [Architecture](architecture.md).
+Other metadata, including templates and search-specific controls, requires
+verification against the installed engine before use.

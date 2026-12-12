@@ -34,6 +34,14 @@ surface_mode = "translucent"
 icon_set = "lucide"
 
 [theme.palette]
+# Component backgrounds accept palette names or hex colors, shared or per mode.
+# Omit these settings to keep the site header tint.
+# code_bg = { dark = "dark-0", light = "light-0" }
+# code_header_bg = { dark = "dark-1", light = "light-1" }
+# tab_header_bg = { dark = "dark-2", light = "light-2" }
+# table_header_bg = { dark = "dark-2", light = "light-2" }
+# Syntax colors can use a separate bundled scheme.
+# code = { dark = "catppuccin-mocha", light = "catppuccin-latte" }
 # Tint percentages accept a number or both dark/light values (0–100).
 # Base text and page background colors remain unchanged.
 # colored_bg_tint = { dark = 20, light = 10 }
@@ -107,7 +115,3 @@ privacy = { assets_include = ["fonts.googleapis.com/*", "fonts.gstatic.com/*"], 
 search = {}
 macros = {}
 minify = { minify_html = true, minify_js = true }
-
-# Code colors: add to [theme.palette] (or each palette entry).
-# code = { dark = "catppuccin-mocha", light = "catppuccin-latte" }
-# Omit code or use "inherit" to follow the site palette.

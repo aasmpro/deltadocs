@@ -119,3 +119,20 @@ analytics, tags, hooks and other integrations require verification against
 Zensical 0.1.5. Do not install a Python plugin and assume Zensical executes it.
 Publishing is configured through the workflow, not an invented publish table.
 For version differences inspect installed source and help, not newer web docs.
+
+## Component backgrounds
+
+Set component backgrounds independently under `[theme.palette]`. Each setting
+accepts a DeltaDocs color name or hex color, shared across modes or supplied as
+`{ dark = "…", light = "…" }`. Omit a setting to keep the site header tint.
+Code header backgrounds cover filename labels and line-number gutters.
+
+```toml
+[theme.palette]
+code_bg = { dark = "dark-0", light = "light-0" }
+code_header_bg = { dark = "dark-1", light = "light-1" }
+tab_header_bg = { dark = "dark-2", light = "light-2" }
+table_header_bg = { dark = "dark-2", light = "light-2" }
+```
+
+These background settings are independent of `code`, which selects syntax colors.

@@ -25,7 +25,7 @@ class SkillResourceTests(unittest.TestCase):
         self.assertTrue(all(isinstance(v, str) for v in header['metadata'].values()))
         self.assertEqual(header['metadata']['deltadocs-version'], skills.version('deltadocs'))
         self.assertEqual(header['metadata']['version'], skills.version('deltadocs'))
-        self.assertEqual(len([p for p in payload if p.startswith('references/')]), 13)
+        self.assertEqual(len([p for p in payload if p.startswith('references/')]), 14)
         self.assertEqual(len([p for p in payload if p.startswith('assets/templates/')]), 9)
         for name, content in payload.items():
             for link in re.findall(r'\]\(([^)#]+)(?:#[^)]*)?\)', re.sub(r'`[^`]*`', '', content.decode())):

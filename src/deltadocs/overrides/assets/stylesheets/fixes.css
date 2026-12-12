@@ -133,7 +133,7 @@ html .md-typeset [id^="fnref"]:target > .footnote-ref {
 }
 
 .md-typeset .tabbed-set > .tabbed-labels {
-  background-color: var(--deltadocs-header-bg-color);
+  background-color: var(--deltadocs-tab-header-bg, var(--deltadocs-header-bg-color));
   border-radius: 0.25rem 0.25rem 0 0;
   box-shadow: none;
 }
@@ -198,7 +198,7 @@ html .md-typeset [id^="fnref"]:target > .footnote-ref {
 
 .md-typeset table:not(.highlighttable) th {
   color: var(--md-default-fg-color) !important;
-  background-color: var(--deltadocs-header-bg-color) !important;
+  background-color: var(--deltadocs-table-header-bg, var(--deltadocs-header-bg-color)) !important;
 }
 
 /* Checked task boxes */
@@ -289,13 +289,17 @@ html .md-typeset [id^="fnref"]:target > .footnote-ref {
   }
 }
 
-/* Code shares the header's primary tint. */
+/* Code backgrounds and filename headers can be configured independently. */
 .md-typeset code,
-.md-typeset pre > code,
+.md-typeset pre > code {
+  background-color: var(--deltadocs-code-bg, var(--deltadocs-header-bg-color));
+}
+
+
 .md-typeset .highlight span.filename,
 .md-typeset .highlighttable .linenos,
 .md-typeset .highlight [data-linenos]::before {
-  background-color: var(--deltadocs-header-bg-color);
+  background-color: var(--deltadocs-code-header-bg, var(--deltadocs-header-bg-color));
 }
 
 /* Code toolbar */

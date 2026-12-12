@@ -51,6 +51,10 @@ class SetupImportTests(unittest.TestCase):
         self.assertNotIn('# [[theme.palette]]', content)
         for section, example in [('project', '# hooks ='), ('repo', '# remote_branch ='),
                                  ('theme.palette', '# colored_bg_tint ='),
+                                 ('theme.palette', '# code_bg ='),
+                                 ('theme.palette', '# code_header_bg ='),
+                                 ('theme.palette', '# tab_header_bg ='),
+                                 ('theme.palette', '# table_header_bg ='),
                                  ('theme.style', '# diagram_border ='),
                                  ('plugins', '# tags =')]:
             body = content.split(f'[{section}]\n', 1)[1]

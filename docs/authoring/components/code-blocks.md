@@ -20,10 +20,24 @@ to your existing `[theme.palette]` table:
 code = { dark = "catppuccin-mocha", light = "catppuccin-latte" }
 ```
 
-Explicit schemes set code background, text, and syntax colors independently of
-the site tints. Use `"inherit"` in either mode to keep its existing colors.
+Explicit schemes set code text and syntax colors independently of the site tints. Use `"inherit"` in either mode to keep its existing colors.
 See [code color schemes](../../themes/colors.md#code-color-schemes) for shared
 values, supported schemes, and palette-list behavior.
+
+Set code and header backgrounds in `deltadocs.toml` under `[theme.palette]`:
+
+```toml
+[theme.palette]
+code_bg = { dark = "dark-0", light = "light-0" }
+code_header_bg = { dark = "dark-1", light = "light-1" }
+```
+
+`code_bg` covers inline code and fenced code backgrounds. `code_header_bg`
+covers filename labels and line-number gutters, including blocks inside tabs.
+Each accepts a palette color name or hex color, shared across modes or supplied
+as both `dark` and `light`. Omit either key to keep the site header tint.
+These backgrounds are independent of the `code` syntax scheme.
+See [component backgrounds](../../themes/colors.md#component-backgrounds).
 
 Standalone code blocks use the [site border](../../themes/customization.md#set-site-borders).
 Inside content tabs, fenced blocks, filename bars, and line-number gutters are

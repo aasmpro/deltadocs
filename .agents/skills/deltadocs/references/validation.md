@@ -35,3 +35,26 @@ automated tests do not establish agent performance.
 Finish with the changed files/behavior, commands executed and outcomes,
 unresolved issues and checks skipped with reasons. Never claim a successful build
 or an accessibility audit without running it.
+
+## Output and preview acceptance
+
+Check representative home and deep-page HTML paths, source anchors and local
+assets. Inspect canonical links and sitemap URLs against `project.url`, including
+the deployment subdirectory prefix. Also inspect generated LLM links when enabled.
+Do not confuse a successful local root-path preview with correct subpath hosting.
+
+When preview behavior changes, serve locally, edit a temporary fixture page and
+confirm the visible content reloads. Exercise affected scripts on first load and
+after instant navigation, including navigation away and back. Keep checks
+proportional to the change; use disposable fixtures for deliberate invalid links
+when verifying a new strict validation gate, then confirm the repaired case passes.
+
+Compare preview and production output: drafts are preview-only, excluded pages
+stay absent, and navigation-hidden pages may still be published. Inspect generated
+HTML and search data; a missing sidebar entry is insufficient proof of exclusion.
+Check sitemap/LLM outputs where relevant. Keep sensitive data outside docs sources.
+
+Stop preview services started for verification and close temporary verification
+tabs when finished. Do not terminate an existing user-owned service or close their
+working tabs. Report browser checks, preview reloads or host checks that could not
+run separately from successful build checks.

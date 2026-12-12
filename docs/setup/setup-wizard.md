@@ -198,6 +198,10 @@ uv run deltadocs build --strict
 Use DeltaDocs commands for the customized config layout. Direct core engine commands
 do not translate its short sections or apply DeltaDocs defaults.
 
+Component backgrounds (`code_bg`, `code_header_bg`, `tab_header_bg`, and
+`table_header_bg`) have commented examples under `[theme.palette]` in Full mode.
+See [component backgrounds](../themes/colors.md#component-backgrounds).
+
 Navigation, footer notes/social links, admonitions, and per-diagram overrides are
 edited directly in [the configuration file](configs.md). They have no setup
 step. To export a config without the wizard or migrate a native TOML file, see

@@ -250,7 +250,8 @@ def resolve_palette(config):
                 modes[mode]["variables"] = colors["variables"]
             for key in ("primary", "accent"):
                 modes[mode][key] = palette_color(colors[key], f"theme.palette.{key}", mode)
-        for key in ("primary", "accent", "background", "text", "text_accent"):
+        for key in ("primary", "accent", "background", "text", "text_accent",
+                    "code_bg", "code_header_bg", "tab_header_bg", "table_header_bg"):
             if key not in entry:
                 continue
             for mode, value in color_modes(entry[key], f"theme.palette.{key}").items():
@@ -389,6 +390,7 @@ def serialize(config):
             if isinstance(scheme, str) and scheme not in PALETTES:
                 continue
             for key in ("scheme", "primary", "accent", "background", "text", "text_accent", "code", "diagram",
+                        "code_bg", "code_header_bg", "tab_header_bg", "table_header_bg",
                         "colored_bg_tint", "colored_fg_tint", "diagram_colored_bg_tint", "diagram_colored_fg_tint"):
                 if key in entry:
                     entry[key] = color_modes(entry[key], f"theme.palette.{key}")

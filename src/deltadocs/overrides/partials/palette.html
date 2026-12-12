@@ -52,6 +52,11 @@
   --md-footer-fg-color--light: var(--md-default-fg-color--light);
   --md-footer-fg-color--lighter: var(--md-default-fg-color--lighter);
   {% endif %}
+  {% for name in ["code_bg", "code_header_bg", "tab_header_bg", "table_header_bg"] %}
+  {% if colors[name] %}
+  --deltadocs-{{ name | replace("_", "-") }}: {{ colors[name] }};
+  {% endif %}
+  {% endfor %}
   {% set code = entry.code | default({}, true) %}
   {% for token, value in code[mode] | default({}, true) | items %}
   --md-code-{{ token }}-color: {{ value }};

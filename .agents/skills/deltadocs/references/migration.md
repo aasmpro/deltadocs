@@ -31,3 +31,24 @@ for unimplemented directives or assume all MkDocs plugins run in Zensical.
 Build using `deltadocs build --config-file converted.toml --strict`. Compare
 page count, routes, headings, links, search, drafts, code, diagrams and branding
 before switching the project's CI or deleting the old configuration.
+
+## Acceptance before cutover
+
+Build a representative baseline with the existing documentation tool and compare
+it with DeltaDocs in separate temporary output directories. Include the homepage,
+a deep page, source anchors, navigation, search results, code/diagrams, downloads,
+canonical URLs, sitemap base paths and any required redirects. Check generated
+API pages or other generated content explicitly, not just handwritten Markdown.
+Run required generators before the new build and keep their ownership clear.
+
+Inventory each plugin, hook, template override and custom script. Classify each
+as verified working, replaced by a verified equivalent, intentionally removed by
+the user, or an unresolved blocker. Compare actual rendered/output behavior;
+accepted configuration and a strict build do not establish feature parity.
+Missing required functionality blocks cutover until resolved or explicitly
+accepted by the user. Preserve the existing publishing path during evaluation.
+
+Switch CI and publishing only after required cases pass. Remove old dependencies
+and configuration only when the retained workflow no longer needs them. Report
+remaining differences and checks that could not run; do not silently narrow the
+migration's requirements. Deployment authorization remains separate.

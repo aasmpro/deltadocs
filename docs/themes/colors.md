@@ -105,6 +105,24 @@ primary = "dark-green"
 accent = "dark-green"
 ```
 
+## Component backgrounds
+
+Set backgrounds separately for code, filename labels and line-number gutters,
+content tab labels, and table headers:
+
+```toml
+[theme.palette]
+code_bg = { dark = "dark-0", light = "light-0" }
+code_header_bg = { dark = "dark-1", light = "light-1" }
+tab_header_bg = { dark = "dark-2", light = "light-2" }
+table_header_bg = { dark = "dark-2", light = "light-2" }
+```
+
+Each key accepts a palette color name or hex color. Use a single value for both
+modes, or provide both `dark` and `light`. Omitted settings keep the site header
+tint. These settings apply independently of `code`, which selects syntax colors.
+Full setup configs include commented examples under `[theme.palette]`.
+
 See the [complete Gruvbox palette](gruvbox.md) for
 color names, exact RGB values, and swatches.
 
