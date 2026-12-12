@@ -1,5 +1,6 @@
 """Run with the Python interpreter of an isolated wheel installation."""
 from pathlib import Path
+from importlib.resources import files
 import socket
 import subprocess
 import time
@@ -26,6 +27,10 @@ with tempfile.TemporaryDirectory() as temporary:
     html = (directory / 'site/index.html').read_text()
     assert 'assets/stylesheets/styles.css' in html
     assert 'assets/javascripts/tablesort.js' in html
+    assert 'assets/images/favicon.png' in html
+    for name in ('favicon.png', 'favicon.svg'):
+        asset = f'assets/images/{name}'
+        assert (directory / 'site' / asset).read_bytes() == files('deltadocs').joinpath('overrides', asset).read_bytes()
     assert 'data-default-mode="auto"' in html or 'data-default-mode=auto' in html
     print('Installed-wheel direct Zensical theme build passed')
 
@@ -52,6 +57,10 @@ with tempfile.TemporaryDirectory() as temporary:
         run(directory, 'build', '--strict')
         html = (directory / 'site/index.html').read_text()
         assert 'mermaid' in html and 'gruvbox' in html
+        assert 'assets/images/favicon.png' in html
+        for name in ('favicon.png', 'favicon.svg'):
+            asset = f'assets/images/{name}'
+            assert (directory / 'site' / asset).read_bytes() == files('deltadocs').joinpath('overrides', asset).read_bytes()
         external = directory / 'site/assets/external'
         assert list(external.rglob('*.woff*')), 'Expected locally served fonts'
         assert any('Roboto Mono' in p.read_text() for p in external.rglob('*.css'))

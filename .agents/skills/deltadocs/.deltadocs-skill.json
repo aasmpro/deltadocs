@@ -1,9 +1,9 @@
 {
-  "deltadocs_version": "2.3.1",
+  "deltadocs_version": "2.4.0",
   "format": 1,
   "hashes": {
     "LICENSE.txt": "5fc5a2d375ec8bbdf9c3400edaeb24227e3974bcf1cc18f365fd801f221829c5",
-    "SKILL.md": "e2bd8420a29bd79306f3827c67b7304c1a60546b11b5e0472244b73f35f12451",
+    "SKILL.md": "9b2299efe20f883ee7fbec140428b195b7dd125e902e76dcd3bc515a5b557d0a",
     "assets/templates/api.md": "e4c0b57c8b05d7342b42f5cdde74aef2b55e44ccdd152cfe4cdf9afbcd5330a9",
     "assets/templates/changelog.md": "fc5d8da78cab91b50eaa4abcd5daa9cb04a56cda318b46480fb20c55dee76374",
     "assets/templates/configuration.md": "f3e8ab9eed28a4563d192db4d8ca4665993e3dc3bbb26ee36ed68db570987bc1",
@@ -14,20 +14,21 @@
     "assets/templates/troubleshooting.md": "9e4d8f70f3553a9e25bd9dc490e4518649744ab40e2280551c586de5280ff19c",
     "assets/templates/tutorial.md": "6119e6c316d159970cba7ce9b952d80597016dc837444dd27217341f14584f07",
     "references/accessibility.md": "984797986dea7658505bf3c2698064ee02f812c306c08e22693fe9400c3467d5",
-    "references/architecture.md": "a42c0fbb0068e64b7648508171c5b59a92f978f41a3cd4c59b9d9256d188972a",
+    "references/architecture.md": "39f7d88fe5f57c279247339a545efd96da1d8a7979c1ad61d047dcfeb7218c3b",
     "references/authoring.md": "c54bfef903bd5325a572c8e2ebc50a35bdb12ff263ba9667e428374c5f54897d",
     "references/best-practices.md": "9384836a830c22b24ab0b327a9011ffab839ab5c4c5bd49f48260033a7c900db",
-    "references/configuration.md": "4ab58eff58246f05320c49232274181de83a7fdf8f1478a2b87ca083fe6c9935",
-    "references/markdown.md": "586d9935435151b518ef88477e5ad8cbbc9c7e14e4a7ab12da7f5abf159b56e8",
-    "references/migration.md": "b6c7d0e5101a39a486f16a945004c7b472378dc2523a2a4eb53e68cfce7b1754",
-    "references/palettes.md": "62034dc93f20987173b2cb67cc3c9c9ecbf77c0a1573a623773102f97463ebad",
+    "references/capabilities.md": "472e1594007860f143199b38d79db64dd5ec578bccf528e9629bd8873ab19547",
+    "references/configuration.md": "87852d3887ee9fa7935f1654f29b0e1f147bb4fca3e59cb4fcf3d33da955bc3b",
+    "references/markdown.md": "f1a5429f21d7a8a1d1613478f349a20b702da0b477cfc812ea8c18471f630358",
+    "references/migration.md": "943267d6b257bc174198608223b115612b95cd6d7d86a93a67b1571ecd2fb77c",
+    "references/palettes.md": "e700e4366d54496c257a3dcfeec24c3734b30acc222ccf54fdcc6c0cc4cd7040",
     "references/publishing.md": "cc709a8e5ff946b5d2c65bae6f6a010ecf2095d24dcae86b63a0f971f95e25af",
     "references/setup.md": "52e5a5b224d06216b3f7b9269557806e6bfce6c76b5ba821d9477d39d8697ea7",
-    "references/themes.md": "bec93f6df45a7e4b1c3b7a1c5d773cd4c623c32ae185e94d1af37311e1698054",
+    "references/themes.md": "e5308edbd83aa49ea45bc76e321d7861680a9c4d1cc23ac25882704a72c57dcb",
     "references/troubleshooting.md": "1ccdb5fd2a19519cb81127c382135b60cf1afbb268d373502fd90b0c2788275a",
-    "references/validation.md": "2635ee1eb867a6d7aa88586dc53c80086c3942bfb64a1e6b6f330ac7df1501ff"
+    "references/validation.md": "b7f6d4a675d6676d7b789df638a773e3e250d8f87e24744263d099f6cba3c4bf"
   },
   "name": "deltadocs",
-  "skill_version": "2.3.1",
+  "skill_version": "2.4.0",
   "source": "deltadocs-python"
 }

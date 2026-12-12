@@ -4,6 +4,12 @@ icon: lucide/history
 
 # Changelog
 
+## v2.4.0
+
+### Added
+
+- update skill structure and add new configs ([7d780539](https://github.com/aasmpro/deltadocs/commit/7d7805397facdac06152f4efe81c2a40444da1de))
+
 ## v2.3.1
 
 ### Added
