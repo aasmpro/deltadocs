@@ -10,6 +10,8 @@ icon: lucide/history
 
 - update skill structure and add new configs ([7d780539](https://github.com/aasmpro/deltadocs/commit/7d7805397facdac06152f4efe81c2a40444da1de))
 
+- include favicon ([6157e362](https://github.com/aasmpro/deltadocs/commit/6157e362afa9b8fb445e8e9173659c2eb54f0315))
+
 ## v2.3.1
 
 ### Added
