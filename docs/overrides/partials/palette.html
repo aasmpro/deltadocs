@@ -58,6 +58,18 @@
   --md-code-{{ token }}-color: {{ value }};
   {% endfor %}
 }
+{% if colors.header_text %}
+:root[data-deltadocs-color-mode="{{ mode }}"] [data-md-color-scheme="{{ entry.scheme }}"] :is(.md-header, .md-tabs) {
+  --md-primary-bg-color: {{ colors.header_text }};
+  --md-primary-bg-color--light: {{ colors.header_text }};
+  color: {{ colors.header_text }};
+}
+{% endif %}
+{% if colors.header_text %}
+:root[data-deltadocs-color-mode="{{ mode }}"] [data-md-color-scheme="{{ entry.scheme }}"] .md-header .md-search__button::before {
+  background-color: {{ colors.header_text }};
+}
+{% endif %}
 {% endfor %}
 </style>
 {% endif %}

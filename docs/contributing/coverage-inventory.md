@@ -35,6 +35,7 @@ This inventory tracks the packaged defaults. Linked guides explain configuration
 | `theme.palette.primary` | [Guide](../themes/gruvbox.md) |
 | `theme.palette.accent` | [Guide](../themes/gruvbox.md) |
 | `theme.palette.code_bg` | [Guide](../themes/colors.md#component-backgrounds) |
+| `theme.palette.header_text` | [Guide](../setup/configs.md#theme-palette) |
 | `theme.palette.code_header_bg` | [Guide](../themes/colors.md#component-backgrounds) |
 | `theme.palette.tab_header_bg` | [Guide](../themes/colors.md#component-backgrounds) |
 | `theme.palette.table_header_bg` | [Guide](../themes/colors.md#component-backgrounds) |

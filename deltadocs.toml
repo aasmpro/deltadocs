@@ -178,12 +178,6 @@ code = "JetBrains Mono"
 diagram = "JetBrains Mono"
 
 [theme.palette]
-# Component backgrounds accept palette names or hex colors, shared or per mode.
-# Omit these settings to keep the site header tint.
-# code_bg = { dark = "dark-0", light = "light-0" }
-# code_header_bg = { dark = "dark-1", light = "light-1" }
-# tab_header_bg = { dark = "dark-2", light = "light-2" }
-# table_header_bg = { dark = "dark-2", light = "light-2" }
 scheme = "gruvbox"
 primary = { dark = "white", light = "black" }
 accent = { dark = "white", light = "black" }

@@ -71,7 +71,7 @@ Both mode keys are required. A single name such as `scheme = "gruvbox"`
 uses that scheme in both modes. Each `[[theme.palette]]` entry supports the
 same format. The header toggle applies the scheme for the selected mode.
 
-`primary`, `accent`, `background`, and `text` accept a single palette color
+`primary`, `accent`, `background`, `text`, and `header_text` accept a single palette color
 name or hex color for both modes, or a table with `dark` and `light` values.
 Both keys are required when supplying a mode table. Diagram colors accept a
 shared list, `"inherit"`, or a mode table containing lists (or `"inherit"`).
@@ -84,6 +84,7 @@ accent = "dark-orange"
 # Optional overrides; omit to use the scheme defaults:
 # background = { dark = "dark-0", light = "light-0" }
 # text = { dark = "light-1", light = "dark-1" }
+# header_text = { dark = "light-1", light = "dark-1" }
 diagram = { dark = ["light-blue", "light-green"], light = ["dark-blue", "dark-green"] }
 diagram_mode = "strict"
 ```
@@ -92,7 +93,9 @@ Omitting `background` and `text` uses the selected scheme’s colors in each
 display mode. DeltaDocs does not add background or text overrides by default.
 A shared value such as `background = "#ffffff"` applies in both modes. Background
 also controls the footer; text supplies the base text color for content, code,
-and footer. Syntax highlighting retains its own colors. Mode colors update with
+and footer. `header_text` overrides site header text and icons, navigation tabs,
+and the desktop search icon independently of tints; omitted values keep defaults.
+Syntax highlighting retains its own colors. Mode colors update with
 the header toggle; diagrams refresh their SVG colors in place without reloading
 the page.
 `diagram_mode` remains a shared setting. Per-diagram `palette`

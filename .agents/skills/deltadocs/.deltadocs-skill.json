@@ -1,9 +1,9 @@
 {
-  "deltadocs_version": "2.4.0",
+  "deltadocs_version": "2.4.1",
   "format": 1,
   "hashes": {
     "LICENSE.txt": "5fc5a2d375ec8bbdf9c3400edaeb24227e3974bcf1cc18f365fd801f221829c5",
-    "SKILL.md": "9b2299efe20f883ee7fbec140428b195b7dd125e902e76dcd3bc515a5b557d0a",
+    "SKILL.md": "a901bd58936d994354df002795e4dcd85e6fe5d6d85a6336cf947820aa7a7c47",
     "assets/templates/api.md": "e4c0b57c8b05d7342b42f5cdde74aef2b55e44ccdd152cfe4cdf9afbcd5330a9",
     "assets/templates/changelog.md": "fc5d8da78cab91b50eaa4abcd5daa9cb04a56cda318b46480fb20c55dee76374",
     "assets/templates/configuration.md": "f3e8ab9eed28a4563d192db4d8ca4665993e3dc3bbb26ee36ed68db570987bc1",
@@ -18,17 +18,17 @@
     "references/authoring.md": "c54bfef903bd5325a572c8e2ebc50a35bdb12ff263ba9667e428374c5f54897d",
     "references/best-practices.md": "9384836a830c22b24ab0b327a9011ffab839ab5c4c5bd49f48260033a7c900db",
     "references/capabilities.md": "472e1594007860f143199b38d79db64dd5ec578bccf528e9629bd8873ab19547",
-    "references/configuration.md": "87852d3887ee9fa7935f1654f29b0e1f147bb4fca3e59cb4fcf3d33da955bc3b",
+    "references/configuration.md": "68ade13e2714a6f1f3ac7061e39815527ac5d5ae51dfbc6749e4f49a83677abb",
     "references/markdown.md": "f1a5429f21d7a8a1d1613478f349a20b702da0b477cfc812ea8c18471f630358",
     "references/migration.md": "943267d6b257bc174198608223b115612b95cd6d7d86a93a67b1571ecd2fb77c",
     "references/palettes.md": "e700e4366d54496c257a3dcfeec24c3734b30acc222ccf54fdcc6c0cc4cd7040",
     "references/publishing.md": "cc709a8e5ff946b5d2c65bae6f6a010ecf2095d24dcae86b63a0f971f95e25af",
     "references/setup.md": "52e5a5b224d06216b3f7b9269557806e6bfce6c76b5ba821d9477d39d8697ea7",
-    "references/themes.md": "e5308edbd83aa49ea45bc76e321d7861680a9c4d1cc23ac25882704a72c57dcb",
+    "references/themes.md": "39be5d9a2da83988da8d1401f3be96d16b99125901ebb4af5bb8be8f32d8b067",
     "references/troubleshooting.md": "1ccdb5fd2a19519cb81127c382135b60cf1afbb268d373502fd90b0c2788275a",
     "references/validation.md": "b7f6d4a675d6676d7b789df638a773e3e250d8f87e24744263d099f6cba3c4bf"
   },
   "name": "deltadocs",
-  "skill_version": "2.4.0",
+  "skill_version": "2.4.1",
   "source": "deltadocs-python"
 }

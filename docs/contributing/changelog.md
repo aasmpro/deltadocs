@@ -4,6 +4,10 @@ icon: lucide/history
 
 # Changelog
 
+## v2.4.1
+
+No committed changes since the preceding release.
+
 ## v2.4.0
 
 ### Added

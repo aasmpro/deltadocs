@@ -732,6 +732,20 @@ accent = "dark-green"
 </td>
 </tr>
 <tr>
+<td>header_text</td>
+<td>Unset</td>
+<td>Site header text and icons, navigation tabs, and desktop search icon. Palette color or hex string, shared or a complete dark/light table. Independent of tints and page text; inactive tabs retain their opacity.</td>
+<td markdown="block">
+
+```toml
+header_text = { dark = "light-1", light = "dark-1" }
+# Shared color:
+# header_text = "#ffffff"
+```
+
+</td>
+</tr>
+<tr>
 <td>background</td>
 <td>Scheme background</td>
 <td>Palette color or hex string, shared or a complete dark/light table.</td>

@@ -34,6 +34,7 @@ surface_mode = "translucent"
 icon_set = "lucide"
 
 [theme.palette]
+# header_text = { dark = "light-1", light = "dark-1" }
 # Component backgrounds accept palette names or hex colors, shared or per mode.
 # Omit these settings to keep the site header tint.
 # code_bg = { dark = "dark-0", light = "light-0" }

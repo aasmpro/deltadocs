@@ -28,6 +28,18 @@ the two tinted roles to avoid applying a percentage twice.
 `theme.palette.diagram_colored_bg_tint` and `theme.palette.diagram_colored_fg_tint`
 override the corresponding general tint only for diagrams; each inherits when
 omitted. They accept the same percentage or dark/light format, including zero.
+Use `theme.palette.header_text` for header text and icons, navigation tabs,
+and the desktop search icon. It accepts a named palette color or hex color,
+shared or with both `dark` and `light`; omission preserves defaults.
+It is independent of palette tints and page text. Inactive tabs keep their
+usual opacity. See [Configuration](configuration.md).
+
+When extending theme configuration, inspect `theme.custom_dir` for overrides
+of affected templates, including `partials/palette.html`. Update applicable
+overrides with the package templates. Verify header text, navigation tabs,
+and the desktop search icon in both modes and at desktop and mobile widths;
+the desktop search icon uses a CSS mask rather than inherited text color.
+
 Default text/code/diagram fonts are JetBrains Mono. `theme.font = false` disables
 font loading; custom families may be downloaded by privacy at build time.
 Use a project logo/favicon under docs assets and explicit icon paths when needed.

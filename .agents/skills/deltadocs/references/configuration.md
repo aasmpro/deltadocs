@@ -58,6 +58,7 @@ No `config schema` or `config validate` command is supplied in this release.
 | theme.switchable | Boolean, true; false hides the display toggle and ignores saved visitor choices. |
 | theme.surface_mode | translucent (default) or opaque surfaces; not display mode. |
 | theme.palette.scheme | Bundled scheme name (gruvbox by default) or a complete dark/light table of scheme names. |
+| theme.palette.header_text | Named palette color or hex, shared or a complete dark/light table; site header text and icons, navigation tabs, and desktop search icon. Unset by default; independent of tints and page text. |
 | theme.palette.text_accent | Named color or hex, shared or complete dark/light table; shared dimmed text. Defaults to active scheme light-4 in dark mode, dark-4 in light mode. Independent of tints. |
 | theme.palette.code | Bundled scheme name or inherit (default), shared or a complete dark/light table; independent code background, text, and syntax colors. Explicit schemes bypass tints. |
 | theme.palette.colored_bg_tint | Optional number from 0 to 100 or a table with dark and light; strength of tinted backgrounds. |

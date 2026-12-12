@@ -46,3 +46,41 @@ class CodeColorsTests(unittest.TestCase):
             for invalid in (False, 'invalid', {'dark': '#fff'}, 'red; color: red'):
                 with self.subTest(key=key, invalid=invalid), self.assertRaises(ValueError):
                     prepare({'theme': {'palette': {key: invalid}}})
+
+    def test_header_text(self):
+        for value in ('#abc', {'dark': '#123456', 'light': 'light-0'}):
+            settings = {'theme': {'palette': {'header_text': value}}}
+            project = prepare(settings)
+            modes = project['extra']['deltadocs']['palette_entries'][0]['modes']
+            expected = {'dark': '#123456', 'light': 'var(--color-light-0)'} if isinstance(value, dict) else dict.fromkeys(('dark', 'light'), '#abc')
+            env = Environment(loader=FileSystemLoader(str(files('deltadocs').joinpath('overrides'))))
+            css = env.get_template('partials/palette.html').render(config=project)
+            for mode, color in expected.items():
+                self.assertEqual(modes[mode]['header_text'], color)
+                self.assertIn(f'--md-primary-bg-color: {color};', css)
+                self.assertIn(f'--md-primary-bg-color--light: {color};', css)
+                self.assertIn(f'background-color: {color};', css)
+            self.assertIn(':is(.md-header, .md-tabs)', css)
+            self.assertIn('.md-header .md-search__button::before', css)
+            for export in ('basic', 'full'):
+                saved = tomllib.loads(generate(export, {'project': settings}))
+                self.assertEqual(saved['theme']['palette']['header_text'], dict.fromkeys(('dark', 'light'), value) if isinstance(value, str) else value)
+        for value in (False, 'invalid', {'dark': '#fff'}, 'red; color: red'):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                prepare({'theme': {'palette': {'header_text': value}}})
+        self.assertNotIn('header_text', prepare({})['extra']['deltadocs']['palette_entries'][0]['modes']['dark'])
+
+    def test_docs_palette_override_header_text(self):
+        from pathlib import Path
+
+        overrides = Path(__file__).resolve().parents[1] / 'docs' / 'overrides'
+        env = Environment(loader=FileSystemLoader(str(overrides)))
+        project = prepare({'theme': {'palette': {'header_text': {
+            'dark': '#123456', 'light': '#abcdef'}}}})
+        css = env.get_template('partials/palette.html').render(config=project, preview_entries=[])
+        self.assertIn(':is(.md-header, .md-tabs)', css)
+        self.assertIn('--md-primary-bg-color: #123456;', css)
+        self.assertIn('--md-primary-bg-color: #abcdef;', css)
+        self.assertIn('.md-header .md-search__button::before', css)
+        self.assertIn('background-color: #123456;', css)
+        self.assertIn('background-color: #abcdef;', css)
