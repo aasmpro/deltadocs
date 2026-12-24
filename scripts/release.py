@@ -20,6 +20,7 @@ from release_support import (
     PYTHONS,
     SKILL,
     UV,
+    WORKFLOW,
     GitHub,
     ReleaseError,
     Runner,
@@ -240,6 +241,15 @@ def prepare(runner, version, notes):
         raise ReleaseError(
             "Version preparation changed dependencies; update the lockfile separately."
         )
+    workflow = root / WORKFLOW
+    text, count = re.subn(
+        r"deltadocs==[^\s]+", f"deltadocs=={version}", workflow.read_text()
+    )
+    if count != 1:
+        raise ReleaseError(
+            "Expected one DeltaDocs installation pin in the exported workflow."
+        )
+    workflow.write_text(text)
     path = root / SKILL / "SKILL.md"
     text = re.sub(
         r"(Bundled for DeltaDocs )[\d.]+( with )",

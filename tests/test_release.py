@@ -20,6 +20,7 @@ from release_support import (  # noqa: E402
     CHANGELOG,
     LOCAL_SKILL,
     SKILL,
+    WORKFLOW,
     GitHub,
     ReleaseError,
     Runner,
@@ -55,6 +56,9 @@ class RepositoryTests(unittest.TestCase):
         path.write_text(
             '---\ncompatibility: Bundled for DeltaDocs 1.2.3 with Zensical.\nmetadata:\n  version: "1.2.3"\n  deltadocs-version: "1.2.3"\n---\n'
         )
+        path = self.root / WORKFLOW
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("steps:\n  - run: python -m pip install deltadocs==1.2.3\n")
         path = self.root / CHANGELOG
         path.parent.mkdir(parents=True)
         path.write_text("# Changelog\n\n## v1.2.3\n\nOld notes.\n")
@@ -95,7 +99,7 @@ class RepositoryTests(unittest.TestCase):
         )
 
     def fake_prepare(self, runner, version, notes):
-        for name in ("pyproject.toml", "uv.lock"):
+        for name in ("pyproject.toml", "uv.lock", WORKFLOW):
             path = runner.root / name
             path.write_text(path.read_text().replace("1.2.3", version))
         path = runner.root / SKILL / "SKILL.md"
@@ -492,10 +496,18 @@ class RepositoryTests(unittest.TestCase):
         with patch.object(self.runner, "run", side_effect=run):
             release.prepare(self.runner, "1.2.4", "Notes")
         self.assertEqual(check_versions(self.root), "1.2.4")
+        self.assertIn("deltadocs==1.2.4", (self.root / WORKFLOW).read_text())
         manifest = json.loads(
             (self.root / LOCAL_SKILL / ".deltadocs-skill.json").read_text()
         )
         self.assertEqual(manifest["skill_version"], manifest["deltadocs_version"])
+
+    def test_check_versions_rejects_workflow_version_drift(self):
+        (self.root / WORKFLOW).write_text(
+            "- run: python -m pip install deltadocs==1.2.2\n"
+        )
+        with self.assertRaisesRegex(ReleaseError, "Exported workflow"):
+            check_versions(self.root)
 
     def test_check_versions_rejects_generated_drift(self):
         (self.root / LOCAL_SKILL / "SKILL.md").write_text("stale")

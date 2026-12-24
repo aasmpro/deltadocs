@@ -16,6 +16,7 @@ UV = "0.13.12"
 CLIFF = "2.14.2"
 TWINE = "7.0.0"
 PYTHONS = ("3.11", "3.14")
+WORKFLOW = Path("src/deltadocs/resources/deltadocs.yml")
 SKILL = Path("src/deltadocs/resources/skills/deltadocs")
 LOCAL_SKILL = Path(".agents/skills/deltadocs")
 CHANGELOG = Path("docs/contributing/changelog.md")
@@ -184,6 +185,11 @@ def check_versions(root):
     own = [p for p in locked["package"] if p["name"] == "deltadocs"]
     if len(own) != 1 or own[0]["version"] != version:
         raise ReleaseError("Package version and uv.lock disagree.")
+    pins = re.findall(r"deltadocs==([^\s]+)", (root / WORKFLOW).read_text())
+    if pins != [version]:
+        raise ReleaseError(
+            "Exported workflow DeltaDocs version must equal package version."
+        )
     text = (root / SKILL / "SKILL.md").read_text()
     for key in ("version", "deltadocs-version"):
         if not re.search(rf'^  {key}: "{re.escape(version)}"$', text, re.MULTILINE):
