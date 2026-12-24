@@ -6,9 +6,6 @@ on:
       release-tag:
         type: string
         default: ''
-      upload-pages-artifact:
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -46,10 +43,6 @@ jobs:
           name: dist
           path: ${{ runner.temp }}/release-dist/
           if-no-files-found: error
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
-        if: inputs.upload-pages-artifact && matrix.python == '3.14'
-        with:
-          path: site
 
   all-checks-passed:
     if: always()

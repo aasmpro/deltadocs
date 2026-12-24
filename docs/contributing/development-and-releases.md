@@ -153,14 +153,19 @@ succeed.
 cancellations and skipped checks do not pass. Python 3.14 uploads the validated
 wheel and source distribution as the current run's `dist` artifact.
 
-The existing workflows call it independently:
+Package verification and documentation deployment have separate entry points:
 
+- **Package CI** (`ci.yml`) calls the shared checks on pull requests,
+  default-branch pushes and manual runs. Feature-branch pushes skip verification;
+  opening a pull request runs the full matrix.
 - **DeltaDocs** (`deltadocs.yml`) retains its push, pull request, manual and
   published-release triggers. Its existing gate permits Pages publication only
   when the current package version has a published stable GitHub Release. It
-  requests a Pages artifact from the shared checks when eligible, then deploys
-  after those checks succeed. Feature-branch pushes retain the existing gate
-  behavior; pull requests run checks without deployment.
+  installs the checkout with locked dependencies and builds strict documentation
+  on Python 3.14 only. It uploads a Pages artifact and deploys when eligible,
+  independently of package CI. Feature-branch pushes skip the build; pull requests
+  build documentation without deployment. This workflow does not run package
+  tests or build distributions.
 - **Publish to PyPI** (`publish.yml`) retains its published-release trigger and
   `pypi` environment. Shared checks explicitly check out the release tag and
   require it to equal `v` plus the package version. The publish job downloads

@@ -44,9 +44,23 @@ jobs:
 
   build:
     needs: gate
-    uses: ./.github/workflows/tests.yml
-    with:
-      upload-pages-artifact: ${{ needs.gate.outputs.allowed == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
+        with:
+          version: '0.13.12'
+          python-version: '3.14'
+          enable-cache: false
+      - run: uv sync --locked --python 3.14
+      - run: uv run --locked --python 3.14 deltadocs build --strict
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        if: needs.gate.outputs.allowed == 'true'
+        with:
+          path: site
 
   deploy:
     if: needs.gate.outputs.allowed == 'true'

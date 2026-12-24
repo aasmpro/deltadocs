@@ -773,7 +773,7 @@ class PrimitiveTests(unittest.TestCase):
 
     def test_workflows_share_checks_without_preflight_dependency(self):
         self.assertFalse((ROOT / ".github/workflows/release-preflight.yml").exists())
-        for filename in ("deltadocs.yml", "publish.yml"):
+        for filename in ("ci.yml", "publish.yml"):
             text = (ROOT / ".github/workflows" / filename).read_text()
             self.assertIn("uses: ./.github/workflows/tests.yml", text)
             self.assertNotIn("verify-assets", text)
@@ -785,6 +785,16 @@ class PrimitiveTests(unittest.TestCase):
         self.assertIn('test "$RESULT" = success', shared)
         self.assertIn("['3.11', '3.14']", shared)
         self.assertIn("scripts/check_release.py", shared)
+        self.assertNotIn("upload-pages-artifact", shared)
+        ci = (ROOT / ".github/workflows/ci.yml").read_text()
+        self.assertIn("  pull_request:", ci)
+        self.assertIn("  push:", ci)
+        self.assertIn("github.event.repository.default_branch", ci)
+        docs = (ROOT / ".github/workflows/deltadocs.yml").read_text()
+        self.assertNotIn("uses: ./.github/workflows/tests.yml", docs)
+        self.assertIn("uv run --locked --python 3.14 deltadocs build --strict", docs)
+        self.assertIn("if: needs.gate.outputs.allowed == 'true'", docs)
+        self.assertIn("actions/upload-pages-artifact@", docs)
 
     def test_tag_mismatch_fails_before_verification(self):
         with (
