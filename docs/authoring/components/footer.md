@@ -15,7 +15,7 @@ Icons use the same names as social links.
 note = [
   {text = "DeltaDocs"},
   {text = "MIT", icon = "fontawesome/solid/scale-balanced", url = "https://github.com/aasmpro/deltadocs/blob/master/LICENSE"},
-  {text = "Made with care", url = "https://github.com/aasmpro/deltadocs"},
+  {text = "Made with care", url = "https://deltadocs.amiri.cc"},
 ]
 ```
 
@@ -50,6 +50,6 @@ Add icon links through the `social` list under `[footer]`.
 
 ```toml
 [footer]
-social = [{ icon = "fontawesome/brands/github", url = "https://github.com/aasmpro/deltadocs" }]
+social = [{ icon = "fontawesome/brands/github", url = "https://deltadocs.amiri.cc" }]
 ```
 

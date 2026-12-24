@@ -77,7 +77,7 @@ social = [
 note = [
     { text = "DeltaDocs" },
     { text = "MIT", url = "https://github.com/aasmpro/deltadocs/blob/master/LICENSE" },
-    { text = "Made with DeltaDocs", url = "https://github.com/aasmpro/deltadocs" },
+    { text = "Made with DeltaDocs", url = "https://deltadocs.amiri.cc" },
 ]
 
 [validation]
