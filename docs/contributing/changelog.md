@@ -4,6 +4,20 @@ icon: lucide/history
 
 # Changelog
 
+## v2.5.0
+
+### Fixed
+
+- update link to site ([f95a7ab4](https://github.com/aasmpro/deltadocs/commit/f95a7ab4d5420c7b0da651f8140cb55e7ca6c1d6))
+
+- make workflow standalone ([1d03b41a](https://github.com/aasmpro/deltadocs/commit/1d03b41a6c0c756877aef1adfefefa1021ddc764))
+
+- update workflow package version on release ([169972f3](https://github.com/aasmpro/deltadocs/commit/169972f31e5e55729b785684320c2a24791af279))
+
+- remove unused package files ([6e1e854d](https://github.com/aasmpro/deltadocs/commit/6e1e854d1a289ea02b68d4379eb5dae1209e8081))
+
+- workflows ([3a5d7246](https://github.com/aasmpro/deltadocs/commit/3a5d7246c4eee275f80aef7e49919630c6bdcd9e))
+
 ## v2.4.1
 
 No committed changes since the preceding release.

@@ -1,9 +1,9 @@
 {
-  "deltadocs_version": "2.4.1",
+  "deltadocs_version": "2.5.0",
   "format": 1,
   "hashes": {
     "LICENSE.txt": "5fc5a2d375ec8bbdf9c3400edaeb24227e3974bcf1cc18f365fd801f221829c5",
-    "SKILL.md": "a901bd58936d994354df002795e4dcd85e6fe5d6d85a6336cf947820aa7a7c47",
+    "SKILL.md": "2ea0fc92d45db9b5fee9c582ad4563c1b4a481319ba518b96bceaf82f86a6ace",
     "assets/templates/api.md": "e4c0b57c8b05d7342b42f5cdde74aef2b55e44ccdd152cfe4cdf9afbcd5330a9",
     "assets/templates/changelog.md": "fc5d8da78cab91b50eaa4abcd5daa9cb04a56cda318b46480fb20c55dee76374",
     "assets/templates/configuration.md": "f3e8ab9eed28a4563d192db4d8ca4665993e3dc3bbb26ee36ed68db570987bc1",
@@ -22,13 +22,13 @@
     "references/markdown.md": "f1a5429f21d7a8a1d1613478f349a20b702da0b477cfc812ea8c18471f630358",
     "references/migration.md": "943267d6b257bc174198608223b115612b95cd6d7d86a93a67b1571ecd2fb77c",
     "references/palettes.md": "e700e4366d54496c257a3dcfeec24c3734b30acc222ccf54fdcc6c0cc4cd7040",
-    "references/publishing.md": "cc709a8e5ff946b5d2c65bae6f6a010ecf2095d24dcae86b63a0f971f95e25af",
+    "references/publishing.md": "c21d8551408b3cb633165eee6f3d0b1371ec0ca6145e06a2246170f5df3b26b8",
     "references/setup.md": "52e5a5b224d06216b3f7b9269557806e6bfce6c76b5ba821d9477d39d8697ea7",
     "references/themes.md": "39be5d9a2da83988da8d1401f3be96d16b99125901ebb4af5bb8be8f32d8b067",
     "references/troubleshooting.md": "1ccdb5fd2a19519cb81127c382135b60cf1afbb268d373502fd90b0c2788275a",
     "references/validation.md": "b7f6d4a675d6676d7b789df638a773e3e250d8f87e24744263d099f6cba3c4bf"
   },
   "name": "deltadocs",
-  "skill_version": "2.4.1",
+  "skill_version": "2.5.0",
   "source": "deltadocs-python"
 }
