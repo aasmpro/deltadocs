@@ -175,7 +175,9 @@ remain available. See [AI installation](agent-skill.md).
 Installing the GitHub Pages workflow defaults to **Yes**. Decline to omit it.
 Setup copies `.github/workflows/deltadocs.yml`; it does not deploy the site or
 change repository settings. Follow the [publishing guide](../usage/publishing.md)
-for the site URL, repository settings, and deployment checks.
+for the site URL, repository settings, and deployment checks. The workflow uses
+Python 3.14 and installs DeltaDocs independently; your project does not need
+`pyproject.toml` or `uv.lock`.
 
 Setup summarizes the project, URLs, theme, palette, and fonts, then shows which
 files will be created or preserved. An optional preview shows the exact generated

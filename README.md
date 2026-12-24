@@ -79,9 +79,10 @@ interactive confirmation. Theme export requires a new destination directory.
 Workflow export creates `.github/workflows/deltadocs.yml` and refuses to replace
 an existing file. Neither export creates documentation pages.
 
-The workflow builds with `deltadocs build --strict` and deploys to GitHub Pages.
-Commit `pyproject.toml` and `uv.lock`, and select **GitHub Actions** as the Pages
-source in repository settings.
+The workflow uses Python 3.14, installs `deltadocs==2.4.1` independently, builds
+with `deltadocs build --strict`, and deploys to GitHub Pages. Commit the workflow,
+documentation, and `deltadocs.toml`, then select **GitHub Actions** as the Pages
+source in repository settings. No `pyproject.toml` or `uv.lock` is required.
 
 ## Customize it
 ### Choose a color scheme
